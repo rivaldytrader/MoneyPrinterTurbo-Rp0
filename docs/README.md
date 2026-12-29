@@ -2,6 +2,10 @@
 
 Start with the project README for setup and basic usage: [简体中文](../README.md) · [English](../README-en.md) · [日本語](../README-ja.md).
 
+## RP0 mobile/cloud build
+
+- [RP0 cloud-mobile implementation plan](rp0-cloud-mobile-plan.md)
+
 ## Use and configure
 
 - [ChatGPT OAuth provider](chatgpt-provider.md)
