@@ -46,6 +46,8 @@ The official VoxCPM2 package requires Python >=3.10 and <3.13, so the notebook c
 6. Listen for speaker similarity, Indonesian pronunciation, pacing, pauses, clipping, and unnatural artifacts.
 7. Download my_voice_clone.wav from notebook output and test it as --custom-audio-file in MoneyPrinterTurbo-Rp0.
 
+Dedicated handoff notebook: [rp0_voice_clone_video_workflow.ipynb](../notebooks/rp0_voice_clone_video_workflow.ipynb). Download the WAV from Kaggle to the phone, upload it into the Colab notebook, provide the exact narration transcript, and upload a permitted background video. Kaggle and Colab runtimes are separate; the file does not transfer automatically.
+
 ## Acceptance criteria
 
 **User validation received:** the user confirmed that the generated voice result matches the reference voice. This passes the initial subjective voice-similarity check for the tested sample and text. It does not establish quality across all scripts, environments, or long-form narration.
@@ -59,7 +61,8 @@ The phase is not complete until the user confirms:
 
 ## Next engineering step
 
-1. Download `my_voice_clone.wav` from the Kaggle notebook.
-2. Use it as the uploaded custom voiceover in the existing MoneyPrinterTurbo-Rp0 video workflow. The main video pipeline already supports a custom audio file, so no paid TTS provider is needed for this handoff.
-3. Validate the resulting video duration, audio synchronization, and Indonesian subtitles. If subtitles are enabled, use the exact generated script as the transcript and review the SRT.
-4. Only after repeated successful tests should a provider-neutral local inference adapter or a carefully scoped external worker be designed for the main WebUI. Do not silently turn the Kaggle session into a permanent backend. Any future paid or hosted provider requires separate explicit consent.
+1. Run the dedicated [My Voice Clone to Video notebook](../notebooks/rp0_voice_clone_video_workflow.ipynb) in Colab.
+2. Upload the `my_voice_clone.wav` file downloaded from Kaggle and a background video you are permitted to use.
+3. Enter the exact narration transcript so Whisper can produce Indonesian subtitles, then render and download the MP4.
+4. Confirm voice similarity, pronunciation, subtitle accuracy, and audio/video synchronization in the final video.
+5. Only after repeated successful end-to-end tests should a provider-neutral local inference adapter or a carefully scoped external worker be designed for the main WebUI. Do not silently turn the Kaggle session into a permanent backend. Any future paid or hosted provider requires separate explicit consent.
