@@ -8,6 +8,7 @@ Start with the project README for setup and basic usage: [简体中文](../READM
 - [RP0 Phase 1 technical audit](rp0-phase1-technical-audit.md)
 - [RP0 My Original Voice workflow](rp0-my-original-voice.md)
 - [RP0 My Voice Clone experimental phase](rp0-voice-clone-phase.md)
+- [RP0 My Voice Clone to Video notebook](../notebooks/rp0_voice_clone_video_workflow.ipynb)
 
 ## Use and configure
 
