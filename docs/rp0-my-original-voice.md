@@ -30,7 +30,17 @@ No TTS, AI music, or remote AI video-generation provider is selected by this wor
 
 ## Subtitle behavior
 
-Subtitles are disabled in the first workflow run. Uploaded audio has no TTS word-timing object. The task service can transcribe custom audio when the Whisper subtitle provider is explicitly configured, but a script supplied for video generation may also be used to correct the transcript. Therefore, do not enable this path until the script has been checked against the actual spoken recording. A separate Indonesian Whisper workflow should be validated before it becomes the default.
+Subtitles are disabled by default in the first workflow run. Uploaded audio has no TTS word-timing object.
+
+The notebook includes an optional Faster-Whisper CPU path:
+
+- Set `ENABLE_WHISPER_SUBTITLES = True`.
+- Set `SPOKEN_TRANSCRIPT` to the words actually spoken in the uploaded recording.
+- The notebook configures the Whisper provider to use the multilingual `base` model, CPU, int8, and Indonesian language code (`id`).
+- The first run downloads the model into the temporary Colab runtime. This consumes runtime storage and CPU time but does not call a paid TTS API.
+- The supplied transcript is used by the application to align Whisper subtitle timings. It must match the recording; otherwise the correction step may make captions inaccurate.
+
+Keep subtitles disabled when the recording does not have a checked transcript. The initial `base` model is a resource-conscious starting point, not a guarantee of perfect transcription. Review the resulting SRT/video before publishing.
 
 ## Privacy and storage
 
