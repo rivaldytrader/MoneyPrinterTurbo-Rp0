@@ -5,6 +5,7 @@ Start with the project README for setup and basic usage: [简体中文](../READM
 ## RP0 mobile/cloud build
 
 - [RP0 cloud-mobile implementation plan](rp0-cloud-mobile-plan.md)
+- [RP0 Phase 1 technical audit](rp0-phase1-technical-audit.md)
 
 ## Use and configure
 
