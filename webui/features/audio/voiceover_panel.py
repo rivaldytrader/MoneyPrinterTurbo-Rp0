@@ -1,5 +1,7 @@
 """Voiceover mode and file-upload controls for the creation page."""
 
+import os
+
 import streamlit as st
 
 from app.services import voice
@@ -11,6 +13,16 @@ from webui.features.audio import (
     VOICE_MODE_TTS,
     VOICE_MODE_UPLOAD,
 )
+
+
+_AUDIO_PREVIEW_FORMATS = {
+    ".mp3": "audio/mp3",
+    ".wav": "audio/wav",
+    ".m4a": "audio/mp4",
+    ".aac": "audio/aac",
+    ".flac": "audio/flac",
+    ".ogg": "audio/ogg",
+}
 
 
 def render_voice_mode(saved_voice_mode, *, saved_tts_server, tr):
@@ -65,7 +77,10 @@ def render_uploaded_voiceover(params, voice_volume_options, *, tr):
     )
     _set_runtime_config("ui", "voice_volume", params.voice_volume)
     if uploaded_audio_file:
-        st.audio(uploaded_audio_file, format="audio/mp3")
+        extension = os.path.splitext(uploaded_audio_file.name)[1].lower()
+        audio_format = _AUDIO_PREVIEW_FORMATS.get(extension, "audio/wav")
+        st.audio(uploaded_audio_file, format=audio_format)
+        st.caption(uploaded_audio_file.name)
         st.info(
             tr(
                 "Custom audio will be used directly. TTS synthesis will be skipped for this task."
