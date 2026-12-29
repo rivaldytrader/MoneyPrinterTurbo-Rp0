@@ -48,6 +48,8 @@ The official VoxCPM2 package requires Python >=3.10 and <3.13, so the notebook c
 
 ## Acceptance criteria
 
+**User validation received:** the user confirmed that the generated voice result matches the reference voice. This passes the initial subjective voice-similarity check for the tested sample and text. It does not establish quality across all scripts, environments, or long-form narration.
+
 The phase is not complete until the user confirms:
 - The generated audio plays.
 - The voice timbre resembles the reference speaker sufficiently for the user's intended use.
@@ -57,4 +59,7 @@ The phase is not complete until the user confirms:
 
 ## Next engineering step
 
-Only after the model and quality are validated should a provider-neutral local inference adapter or a carefully scoped external worker be designed for the main WebUI. Do not silently turn the Kaggle session into a permanent backend. Any future paid or hosted provider requires separate explicit consent.
+1. Download `my_voice_clone.wav` from the Kaggle notebook.
+2. Use it as the uploaded custom voiceover in the existing MoneyPrinterTurbo-Rp0 video workflow. The main video pipeline already supports a custom audio file, so no paid TTS provider is needed for this handoff.
+3. Validate the resulting video duration, audio synchronization, and Indonesian subtitles. If subtitles are enabled, use the exact generated script as the transcript and review the SRT.
+4. Only after repeated successful tests should a provider-neutral local inference adapter or a carefully scoped external worker be designed for the main WebUI. Do not silently turn the Kaggle session into a permanent backend. Any future paid or hosted provider requires separate explicit consent.
